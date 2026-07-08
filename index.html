@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Wallboard Specialties — commercial drywall, metal stud framing, acoustical ceilings, and prefabricated cold-formed steel trusses. Family-owned since 1980." />
+    <title>Wallboard Specialties — Drywall, Framing &amp; Acoustical Ceilings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- grain overlay -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- custom cursor -->
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring"></div>
+    </div>
+
+    <!-- preloader -->
+    <div class="preloader" id="preloader">
+      <div class="preloader__frame" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="preloader__stud">
+          <path class="preloader__stud-path" d="M20,20 L20,180 M20,20 L60,20 M20,180 L60,180 M180,20 L180,180 M180,20 L140,20 M180,180 L140,180" />
+        </svg>
+      </div>
+      <div class="preloader__count"><span id="preloaderCount">0</span><span>%</span></div>
+      <div class="preloader__label">WALLBOARD&nbsp;SPECIALTIES</div>
+    </div>
+
+    <div id="app">
+      <!-- NAV -->
+      <header class="nav" data-nav>
+        <a href="#top" class="nav__mark">WS<span>.</span></a>
+        <nav class="nav__links">
+          <a href="#services" data-cursor="link">Services</a>
+          <a href="#work" data-cursor="link">Work</a>
+          <a href="#about" data-cursor="link">About</a>
+          <a href="#contact" data-cursor="link">Contact</a>
+        </nav>
+        <a href="mailto:info@wallboardspecialties.net" class="nav__cta btn-magnetic" data-cursor="link">
+          <span>Get a Quote</span>
+        </a>
+      </header>
+
+      <main id="top">
+        <!-- HERO -->
+        <section class="hero" id="hero">
+          <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+          <div class="hero__gradient" aria-hidden="true"></div>
+          <div class="hero__content">
+            <p class="hero__eyebrow reveal-line"><span>Commercial Wall &amp; Ceiling Contractor — Est. 1980</span></p>
+            <h1 class="hero__title">
+              <span class="reveal-line"><span>EVERY BUILDING</span></span>
+              <span class="reveal-line"><span>NEEDS <em>BONES.</em></span></span>
+              <span class="reveal-line"><span>WE BUILD THEM.</span></span>
+            </h1>
+            <div class="hero__foot">
+              <p class="hero__sub reveal-line"><span>Drywall, metal stud framing, acoustical ceilings, and prefabricated cold-formed steel trusses — self-performed, on schedule, three states and counting.</span></p>
+              <div class="hero__actions">
+                <a href="#work" class="btn btn--primary btn-magnetic" data-cursor="link"><span>See the Work</span></a>
+                <a href="#contact" class="btn btn--ghost btn-magnetic" data-cursor="link"><span>Start a Project</span></a>
+              </div>
+            </div>
+          </div>
+          <div class="hero__scroll" aria-hidden="true"><span></span>Scroll</div>
+        </section>
+
+        <!-- MARQUEE 1 -->
+        <div class="marquee marquee--dark" aria-hidden="true">
+          <div class="marquee__track">
+            <span>DRYWALL</span><span>·</span><span>METAL STUD FRAMING</span><span>·</span><span>ACOUSTICAL CEILINGS</span><span>·</span><span>PREFABRICATION</span><span>·</span><span>COLD-FORMED STEEL TRUSSES</span><span>·</span>
+            <span>DRYWALL</span><span>·</span><span>METAL STUD FRAMING</span><span>·</span><span>ACOUSTICAL CEILINGS</span><span>·</span><span>PREFABRICATION</span><span>·</span><span>COLD-FORMED STEEL TRUSSES</span><span>·</span>
+          </div>
+        </div>
+
+        <!-- SERVICES (horizontal pinned) -->
+        <section class="services" id="services">
+          <div class="services__intro">
+            <p class="eyebrow reveal-text">What We Build</p>
+            <h2 class="section-title reveal-text">Four trades. One self-performing crew.</h2>
+          </div>
+          <div class="services__pin">
+            <div class="services__track">
+              <article class="service-card" data-index="01">
+                <div class="service-card__media">
+                  <img src="https://picsum.photos/seed/drywall-framing/1200/1500" alt="Drywall installation on a commercial job site" loading="lazy" />
+                </div>
+                <div class="service-card__body">
+                  <span class="service-card__num">01</span>
+                  <h3>Drywall</h3>
+                  <p>Hang, tape, finish, texture. From Level 3 to Level 5, our crews carry a finish schedule that doesn't slip — because it's the same crew from board to paint-ready wall.</p>
+                </div>
+              </article>
+              <article class="service-card" data-index="02">
+                <div class="service-card__media">
+                  <img src="https://picsum.photos/seed/metal-stud-framing/1200/1500" alt="Metal stud framing structure" loading="lazy" />
+                </div>
+                <div class="service-card__body">
+                  <span class="service-card__num">02</span>
+                  <h3>Metal Stud Framing</h3>
+                  <p>Load-bearing and non-load-bearing steel framing, laid out plumb and true to the drawings. We frame the bones the rest of the building gets hung on.</p>
+                </div>
+              </article>
+              <article class="service-card" data-index="03">
+                <div class="service-card__media">
+                  <img src="https://picsum.photos/seed/acoustical-ceilings/1200/1500" alt="Acoustical ceiling grid system" loading="lazy" />
+                </div>
+                <div class="service-card__body">
+                  <span class="service-card__num">03</span>
+                  <h3>Acoustical Ceilings</h3>
+                  <p>Grid systems, specialty tile, and clean-room and healthcare-rated ceilings — installed for access, acoustics, and the architect's design intent, in that order.</p>
+                </div>
+              </article>
+              <article class="service-card" data-index="04">
+                <div class="service-card__media">
+                  <img src="https://picsum.photos/seed/prefab-trusses/1200/1500" alt="Cold-formed steel truss prefabrication shop" loading="lazy" />
+                </div>
+                <div class="service-card__body">
+                  <span class="service-card__num">04</span>
+                  <h3>Prefabrication &amp; CFS Trusses</h3>
+                  <p>Panels and cold-formed steel trusses engineered and built off-site in a controlled shop, then trucked in and erected in days — not weeks — of field time.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats" id="stats">
+          <div class="stats__grid">
+            <div class="stat">
+              <span class="stat__num" data-count="46">0</span>
+              <span class="stat__label">Years in Business</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="3">0</span>
+              <span class="stat__label">States Served</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="2">0</span>
+              <span class="stat__label">Generations of Ownership</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="500" data-suffix="+">0</span>
+              <span class="stat__label">Projects Delivered</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section class="work" id="work">
+          <div class="work__intro">
+            <p class="eyebrow reveal-text">Selected Work</p>
+            <h2 class="section-title reveal-text">Built into places people already trust.</h2>
+          </div>
+          <div class="work__grid">
+            <figure class="work-item work-item--lg" data-speed="0.85">
+              <div class="work-item__clip">
+                <img src="https://picsum.photos/seed/healthcare-project/1400/1000" alt="Healthcare facility interior wall and ceiling work" loading="lazy" />
+              </div>
+              <figcaption><span>Healthcare</span><small>Acute-care tower interior build-out</small></figcaption>
+            </figure>
+            <figure class="work-item" data-speed="1.1">
+              <div class="work-item__clip">
+                <img src="https://picsum.photos/seed/higher-education/900/1100" alt="University building framing and drywall" loading="lazy" />
+              </div>
+              <figcaption><span>Higher Education</span><small>Campus science building</small></figcaption>
+            </figure>
+            <figure class="work-item" data-speed="0.95">
+              <div class="work-item__clip">
+                <img src="https://picsum.photos/seed/multifamily-housing/900/1100" alt="Multifamily housing steel framing" loading="lazy" />
+              </div>
+              <figcaption><span>Multifamily</span><small>220-unit residential mid-rise</small></figcaption>
+            </figure>
+            <figure class="work-item work-item--lg" data-speed="1.05">
+              <div class="work-item__clip">
+                <img src="https://picsum.photos/seed/hospitality-project/1400/1000" alt="Hotel corridor acoustical ceiling installation" loading="lazy" />
+              </div>
+              <figcaption><span>Hospitality</span><small>Full-service hotel renovation</small></figcaption>
+            </figure>
+            <figure class="work-item" data-speed="0.9">
+              <div class="work-item__clip">
+                <img src="https://picsum.photos/seed/industrial-warehouse/900/1100" alt="Industrial warehouse prefabricated steel trusses" loading="lazy" />
+              </div>
+              <figcaption><span>Industrial</span><small>Distribution center shell package</small></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+          <div class="about__media" data-speed="0.8">
+            <img src="https://picsum.photos/seed/family-business-shop/1000/1300" alt="Wallboard Specialties fabrication shop" loading="lazy" />
+          </div>
+          <div class="about__body">
+            <p class="eyebrow reveal-text">Since 1980</p>
+            <h2 class="section-title reveal-text">Three men, a taping knife, and a truck.</h2>
+            <p class="about__p reveal-text">In 1980, Craig Middleton started hanging drywall on houses around the valley — no crew, no shop, just a truck and a trade he knew cold. Seven years later he incorporated the company, and the residential jobs turned into commercial ones: schools, clinics, warehouses, hotels.</p>
+            <p class="about__p reveal-text">In 2016, Craig handed the company to his sons, Jon and Mike Middleton. The name on the trucks hasn't changed. Neither has the standard: self-perform the work, show up on the day you said you would, and build it like your name is on it — because it is.</p>
+            <a href="#contact" class="link-underline btn-magnetic" data-cursor="link"><span>Meet the crew behind the work →</span></a>
+          </div>
+        </section>
+
+        <!-- PROCESS / WHY US -->
+        <section class="process" id="process">
+          <p class="eyebrow reveal-text">Why Contractors Call Us Back</p>
+          <div class="process__list">
+            <div class="process__item reveal-text">
+              <span class="process__index">01</span>
+              <h3>We self-perform</h3>
+              <p>Framing, drywall, and acoustical work stay in-house, under one foreman. No handoffs, no finger-pointing between subs.</p>
+            </div>
+            <div class="process__item reveal-text">
+              <span class="process__index">02</span>
+              <h3>We prefabricate</h3>
+              <p>Panels and cold-formed steel trusses are built in a controlled shop and shipped ready to set — less field labor, fewer weather delays.</p>
+            </div>
+            <div class="process__item reveal-text">
+              <span class="process__index">03</span>
+              <h3>We hold the schedule</h3>
+              <p>Forty-six years of GC relationships run on one thing: showing up on the date on the schedule, every time.</p>
+            </div>
+            <div class="process__item reveal-text">
+              <span class="process__index">04</span>
+              <h3>We answer the phone</h3>
+              <p>Family-owned means an owner is reachable — not a call center. Jon and Mike are on the job, not just in the office.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonials" id="testimonials">
+          <p class="eyebrow reveal-text">What Builders Say</p>
+          <div class="testimonials__grid">
+            <blockquote class="testimonial reveal-text">
+              <p>“Wallboard Specialties is the sub you stop worrying about the day they sign the contract. Framing was plumb, drywall was clean, and they hit every milestone on a compressed schedule.”</p>
+              <cite>General Contractor, Healthcare Sector</cite>
+            </blockquote>
+            <blockquote class="testimonial reveal-text">
+              <p>“The prefab trusses showed up on the truck exactly as detailed and went up in a fraction of the time stick framing would have taken. That's real schedule savings, not a sales pitch.”</p>
+              <cite>Project Executive, Multifamily Developer</cite>
+            </blockquote>
+            <blockquote class="testimonial reveal-text">
+              <p>“Second generation, same handshake-deal reliability as the first. They tell you what's real, they price it fair, and they finish the punch list without being chased.”</p>
+              <cite>Owner's Representative, Higher Education</cite>
+            </blockquote>
+          </div>
+        </section>
+
+        <!-- CONTACT — placeholder email/phone below, swap for real contact details before launch -->
+        <section class="contact" id="contact">
+          <div class="contact__inner">
+            <p class="eyebrow reveal-text">Have Drawings? Let's Build From Them.</p>
+            <h2 class="contact__title reveal-text">Let's frame your next project.</h2>
+            <a href="mailto:info@wallboardspecialties.net" class="contact__email btn-magnetic" data-cursor="link">
+              <span>info@wallboardspecialties.net</span>
+            </a>
+            <div class="contact__meta">
+              <div>
+                <span>Service Area</span>
+                <p>Utah · Kansas · Missouri</p>
+              </div>
+              <div>
+                <span>Call</span>
+                <p>(801) 555-0128</p>
+              </div>
+              <div>
+                <span>Licensed &amp; Insured</span>
+                <p>Commercial GC-Rated Subcontractor</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="marquee marquee--light" aria-hidden="true">
+          <div class="marquee__track">
+            <span>LICENSED</span><span>·</span><span>INSURED</span><span>·</span><span>FAMILY-OWNED SINCE 1980</span><span>·</span><span>SELF-PERFORMING</span><span>·</span>
+            <span>LICENSED</span><span>·</span><span>INSURED</span><span>·</span><span>FAMILY-OWNED SINCE 1980</span><span>·</span><span>SELF-PERFORMING</span><span>·</span>
+          </div>
+        </div>
+        <div class="footer__main">
+          <div class="footer__brand">WALLBOARD<br />SPECIALTIES</div>
+          <div class="footer__cols">
+            <div class="footer__col">
+              <span>Sitemap</span>
+              <a href="#services" data-cursor="link">Services</a>
+              <a href="#work" data-cursor="link">Work</a>
+              <a href="#about" data-cursor="link">About</a>
+              <a href="#contact" data-cursor="link">Contact</a>
+            </div>
+            <div class="footer__col">
+              <span>Contact</span>
+              <a href="mailto:info@wallboardspecialties.net" data-cursor="link">info@wallboardspecialties.net</a>
+              <a href="tel:+18015550128" data-cursor="link">(801) 555-0128</a>
+            </div>
+            <div class="footer__col">
+              <span>Based In</span>
+              <p>Salt Lake Valley, Utah</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span id="year"></span> Wallboard Specialties, Inc. All rights reserved.</p>
+          <p>Site by your team — built for the trade, not off a template.</p>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

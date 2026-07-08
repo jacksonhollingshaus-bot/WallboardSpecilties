@@ -1,0 +1,59 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.preloader__frame {
+  width: clamp(80px, 12vw, 140px);
+}
+
+.preloader__stud {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.preloader__stud-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+}
+
+.preloader__count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader__count span:last-child {
+  font-size: 0.4em;
+  color: var(--steel);
+  margin-left: 0.25rem;
+}
+
+.preloader__label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+
+.preloader.is-done {
+  pointer-events: none;
+}
