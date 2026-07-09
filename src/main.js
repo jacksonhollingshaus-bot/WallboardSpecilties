@@ -7,6 +7,7 @@ import { initCursor } from "./js/cursor.js";
 import { initMagnetic } from "./js/magnetic.js";
 import { initHeroScene } from "./js/hero-scene.js";
 import { initGallery } from "./js/gallery.js";
+import { initServiceVideos } from "./js/videos.js";
 import {
   initNav,
   playHeroIntro,
@@ -41,6 +42,7 @@ Promise.all([runPreloader(), fontsReady]).then(() => {
   initServicesPin();
   initParallax();
   initServiceMedia();
+  initServiceVideos();
   initGallery();
   initAboutMedia();
 
