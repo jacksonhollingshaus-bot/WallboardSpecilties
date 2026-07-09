@@ -8,18 +8,71 @@
   max-width: 900px;
 }
 
-.services__pin {
-  height: 100vh;
-  display: flex;
+.services__hint {
+  display: inline-flex;
   align-items: center;
-  overflow: hidden;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.services__hint-arrows {
+  color: var(--accent);
+  font-size: 1rem;
+  letter-spacing: 0;
+  animation: hint-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes hint-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@media (max-width: 720px) {
+  .services__hint { display: none; }
+}
+
+.services__pin {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel-dark) transparent;
+  overscroll-behavior-x: contain;
+}
+
+.services__pin.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.services__pin.is-dragging * {
+  pointer-events: none;
+}
+
+.services__pin::-webkit-scrollbar {
+  height: 6px;
+}
+.services__pin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.services__pin::-webkit-scrollbar-thumb {
+  background: var(--steel-dark);
+  border-radius: 999px;
+}
+.services__pin::-webkit-scrollbar-thumb:hover {
+  background: var(--steel);
 }
 
 .services__track {
   display: flex;
   gap: clamp(1.25rem, 2.5vw, 2rem);
   padding: 0 var(--gutter);
-  will-change: transform;
+  width: max-content;
 }
 
 .service-card {
@@ -30,6 +83,13 @@
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--line);
+}
+
+/* prevent the browser's native image/video drag-ghost while panning */
+.service-card__media img,
+.service-card__video {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .service-card__media {
@@ -87,14 +147,14 @@
 
 @media (max-width: 720px) {
   .services__pin {
-    height: auto;
     overflow: visible;
     padding: 1rem 0 2rem;
+    cursor: auto;
   }
   .services__track {
     flex-direction: column;
     width: 100% !important;
-    transform: none !important;
+    padding: 0 var(--gutter);
   }
   .service-card {
     flex: none;

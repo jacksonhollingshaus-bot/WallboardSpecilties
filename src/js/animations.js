@@ -106,36 +106,90 @@ export function initCounters() {
   });
 }
 
-export function initServicesPin() {
-  const pinEl = document.querySelector(".services__pin");
-  const track = document.querySelector(".services__track");
-  if (!pinEl || !track) return;
+export function initServicesDrag() {
+  const scroller = document.querySelector(".services__pin");
+  if (!scroller) return;
 
-  const mq = window.matchMedia("(min-width: 721px)");
-  let st;
+  let isDown = false;
+  let startX = 0;
+  let startScroll = 0;
+  let lastX = 0;
+  let lastT = 0;
+  let velocity = 0; // px per ms
+  let momentumId = null;
+  let moved = false;
 
-  function setup() {
-    if (st) st.kill();
-    if (!mq.matches) return;
-
-    const distance = () => track.scrollWidth - pinEl.clientWidth;
-
-    st = ScrollTrigger.create({
-      trigger: pinEl,
-      start: "top top",
-      end: () => "+=" + distance(),
-      pin: true,
-      scrub: 1,
-      invalidateOnRefresh: true,
-      animation: gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-      }),
-    });
+  function stopMomentum() {
+    if (momentumId) cancelAnimationFrame(momentumId);
+    momentumId = null;
   }
 
-  setup();
-  mq.addEventListener("change", setup);
+  function onDown(e) {
+    // only respond to primary mouse button / touch / pen
+    if (e.button != null && e.button !== 0) return;
+    isDown = true;
+    moved = false;
+    startX = e.clientX;
+    startScroll = scroller.scrollLeft;
+    lastX = e.clientX;
+    lastT = performance.now();
+    velocity = 0;
+    stopMomentum();
+    scroller.classList.add("is-dragging");
+  }
+
+  function onMove(e) {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 3) moved = true;
+    scroller.scrollLeft = startScroll - dx;
+
+    const now = performance.now();
+    const dt = now - lastT;
+    if (dt > 0) velocity = (e.clientX - lastX) / dt;
+    lastX = e.clientX;
+    lastT = now;
+  }
+
+  function onUp() {
+    if (!isDown) return;
+    isDown = false;
+    scroller.classList.remove("is-dragging");
+
+    // fling: carry the last velocity, then ease to a stop and hold
+    let v = velocity * 16; // approx px per frame
+    if (Math.abs(v) < 1) return;
+
+    function momentum() {
+      scroller.scrollLeft -= v;
+      v *= 0.93; // friction
+      if (Math.abs(v) > 0.4) {
+        momentumId = requestAnimationFrame(momentum);
+      } else {
+        momentumId = null;
+      }
+    }
+    momentum();
+  }
+
+  // stop momentum the instant the user grabs it again or scrolls another way
+  scroller.addEventListener("pointerdown", onDown);
+  window.addEventListener("pointermove", onMove, { passive: true });
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+  scroller.addEventListener("wheel", stopMomentum, { passive: true });
+
+  // suppress the click that fires after a drag so a fling doesn't trigger links
+  scroller.addEventListener(
+    "click",
+    (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true
+  );
 }
 
 export function initParallax() {

@@ -14,7 +14,7 @@ import {
   setHeroInitialState,
   initTextReveals,
   initCounters,
-  initServicesPin,
+  initServicesDrag,
   initParallax,
   initServiceMedia,
   initAboutMedia,
@@ -39,7 +39,7 @@ Promise.all([runPreloader(), fontsReady]).then(() => {
   initNav();
   initTextReveals();
   initCounters();
-  initServicesPin();
+  initServicesDrag();
   initParallax();
   initServiceMedia();
   initServiceVideos();
