@@ -6,6 +6,7 @@ import { initSmoothScroll } from "./js/smooth-scroll.js";
 import { initCursor } from "./js/cursor.js";
 import { initMagnetic } from "./js/magnetic.js";
 import { initHeroScene } from "./js/hero-scene.js";
+import { initGallery } from "./js/gallery.js";
 import {
   initNav,
   playHeroIntro,
@@ -14,7 +15,7 @@ import {
   initCounters,
   initServicesPin,
   initParallax,
-  initWorkAndServiceMedia,
+  initServiceMedia,
   initAboutMedia,
   initFooterYear,
 } from "./js/animations.js";
@@ -28,6 +29,8 @@ const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
 
 Promise.all([runPreloader(), fontsReady]).then(() => {
   const lenis = initSmoothScroll();
+  window.__lenis = lenis;
+
   initCursor();
   initMagnetic();
   initHeroScene(document.getElementById("heroCanvas"));
@@ -37,14 +40,13 @@ Promise.all([runPreloader(), fontsReady]).then(() => {
   initCounters();
   initServicesPin();
   initParallax();
-  initWorkAndServiceMedia();
+  initServiceMedia();
+  initGallery();
   initAboutMedia();
 
   playHeroIntro();
 
   requestAnimationFrame(() => ScrollTrigger.refresh());
-
-  window.__lenis = lenis;
 });
 
 document.addEventListener("click", (e) => {

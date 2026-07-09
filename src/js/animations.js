@@ -154,8 +154,8 @@ export function initParallax() {
   });
 }
 
-export function initWorkAndServiceMedia() {
-  document.querySelectorAll(".work-item__clip img, .service-card__media img").forEach((img) => {
+export function initServiceMedia() {
+  document.querySelectorAll(".service-card__media img").forEach((img) => {
     gsap.fromTo(
       img,
       { scale: 1.25 },

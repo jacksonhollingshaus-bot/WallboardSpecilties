@@ -37,7 +37,7 @@
         <a href="#top" class="nav__mark">WS<span>.</span></a>
         <nav class="nav__links">
           <a href="#services" data-cursor="link">Services</a>
-          <a href="#work" data-cursor="link">Work</a>
+          <a href="#gallery" data-cursor="link">Gallery</a>
           <a href="#about" data-cursor="link">About</a>
           <a href="#contact" data-cursor="link">Contact</a>
         </nav>
@@ -61,7 +61,7 @@
             <div class="hero__foot">
               <p class="hero__sub reveal-line"><span>Drywall, metal stud framing, acoustical ceilings, and prefabricated cold-formed steel trusses — self-performed, on schedule, three states and counting.</span></p>
               <div class="hero__actions">
-                <a href="#work" class="btn btn--primary btn-magnetic" data-cursor="link"><span>See the Work</span></a>
+                <a href="#gallery" class="btn btn--primary btn-magnetic" data-cursor="link"><span>See the Work</span></a>
                 <a href="#contact" class="btn btn--ghost btn-magnetic" data-cursor="link"><span>Start a Project</span></a>
               </div>
             </div>
@@ -151,43 +151,78 @@
           </div>
         </section>
 
-        <!-- PORTFOLIO -->
-        <section class="work" id="work">
-          <div class="work__intro">
-            <p class="eyebrow reveal-text">Selected Work</p>
+        <!-- GALLERY -->
+        <section class="gallery" id="gallery">
+          <div class="gallery__intro">
+            <p class="eyebrow reveal-text">Project Gallery</p>
             <h2 class="section-title reveal-text">Built into places people already trust.</h2>
+            <p class="gallery__lead reveal-text">A look at the walls, ceilings, and structures we've stood up across the Mountain West — hospitals, headquarters, campuses, and studios. Click any project to view it full-size.</p>
           </div>
-          <div class="work__grid">
-            <figure class="work-item work-item--lg" data-speed="0.85">
-              <div class="work-item__clip">
-                <img src="https://picsum.photos/seed/healthcare-project/1400/1000" alt="Healthcare facility interior wall and ceiling work" loading="lazy" />
-              </div>
-              <figcaption><span>Healthcare</span><small>Acute-care tower interior build-out</small></figcaption>
-            </figure>
-            <figure class="work-item" data-speed="1.1">
-              <div class="work-item__clip">
-                <img src="https://picsum.photos/seed/higher-education/900/1100" alt="University building framing and drywall" loading="lazy" />
-              </div>
-              <figcaption><span>Higher Education</span><small>Campus science building</small></figcaption>
-            </figure>
-            <figure class="work-item" data-speed="0.95">
-              <div class="work-item__clip">
-                <img src="https://picsum.photos/seed/multifamily-housing/900/1100" alt="Multifamily housing steel framing" loading="lazy" />
-              </div>
-              <figcaption><span>Multifamily</span><small>220-unit residential mid-rise</small></figcaption>
-            </figure>
-            <figure class="work-item work-item--lg" data-speed="1.05">
-              <div class="work-item__clip">
-                <img src="https://picsum.photos/seed/hospitality-project/1400/1000" alt="Hotel corridor acoustical ceiling installation" loading="lazy" />
-              </div>
-              <figcaption><span>Hospitality</span><small>Full-service hotel renovation</small></figcaption>
-            </figure>
-            <figure class="work-item" data-speed="0.9">
-              <div class="work-item__clip">
-                <img src="https://picsum.photos/seed/industrial-warehouse/900/1100" alt="Industrial warehouse prefabricated steel trusses" loading="lazy" />
-              </div>
-              <figcaption><span>Industrial</span><small>Distribution center shell package</small></figcaption>
-            </figure>
+
+          <div class="gallery__grid" id="galleryGrid">
+            <button class="gallery__item" type="button" data-cursor="link" data-full="/gallery/temple.jpg" data-title="Temple Baptistry" data-cat="Sacred Spaces">
+              <span class="gallery__media">
+                <img src="/gallery/temple.jpg" alt="Temple baptistry interior with ornamental plaster and framed murals" loading="lazy" onerror="this.closest('.gallery__item').classList.add('is-missing')" />
+                <span class="gallery__ghost">Temple Baptistry</span>
+              </span>
+              <span class="gallery__cap"><span>Sacred Spaces</span><h3>Temple Baptistry</h3></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-cursor="link" data-full="/gallery/breakroom.jpg" data-title="Corporate Break Room" data-cat="Acoustical Ceilings">
+              <span class="gallery__media">
+                <img src="/gallery/breakroom.jpg" alt="Corporate break room with suspended hexagonal acoustical ceiling clouds" loading="lazy" onerror="this.closest('.gallery__item').classList.add('is-missing')" />
+                <span class="gallery__ghost">Corporate Break Room</span>
+              </span>
+              <span class="gallery__cap"><span>Acoustical Ceilings</span><h3>Corporate Break Room</h3></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-cursor="link" data-full="/gallery/real-academy.jpg" data-title="Zions Bank Real Academy" data-cat="Sports &amp; Recreation">
+              <span class="gallery__media">
+                <img src="/gallery/real-academy.jpg" alt="Zions Bank Real Academy exterior" loading="lazy" onerror="this.closest('.gallery__item').classList.add('is-missing')" />
+                <span class="gallery__ghost">Zions Bank Real Academy</span>
+              </span>
+              <span class="gallery__cap"><span>Sports &amp; Recreation</span><h3>Zions Bank Real Academy</h3></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-cursor="link" data-full="/gallery/neilsen-hospital.jpg" data-title="Craig H. Neilsen Rehabilitation Hospital" data-cat="Healthcare">
+              <span class="gallery__media">
+                <img src="/gallery/neilsen-hospital.jpg" alt="Craig H. Neilsen Rehabilitation Hospital exterior at dusk" loading="lazy" onerror="this.closest('.gallery__item').classList.add('is-missing')" />
+                <span class="gallery__ghost">Craig H. Neilsen Rehabilitation Hospital</span>
+              </span>
+              <span class="gallery__cap"><span>Healthcare</span><h3>Neilsen Rehabilitation Hospital</h3></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-cursor="link" data-full="/gallery/office-tower.jpg" data-title="Class-A Office Tower" data-cat="Commercial Office">
+              <span class="gallery__media">
+                <img src="/gallery/office-tower.jpg" alt="Class-A glass office tower exterior" loading="lazy" onerror="this.closest('.gallery__item').classList.add('is-missing')" />
+                <span class="gallery__ghost">Class-A Office Tower</span>
+              </span>
+              <span class="gallery__cap"><span>Commercial Office</span><h3>Class-A Office Tower</h3></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-cursor="link" data-full="/gallery/headquarters.jpg" data-title="Corporate Headquarters" data-cat="Commercial Office">
+              <span class="gallery__media">
+                <img src="/gallery/headquarters.jpg" alt="Corporate headquarters with vertical metal fins at dusk" loading="lazy" onerror="this.closest('.gallery__item').classList.add('is-missing')" />
+                <span class="gallery__ghost">Corporate Headquarters</span>
+              </span>
+              <span class="gallery__cap"><span>Commercial Office</span><h3>Corporate Headquarters</h3></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-cursor="link" data-full="/gallery/lobby.jpg" data-title="Corporate Lobby &amp; Atrium" data-cat="Interiors">
+              <span class="gallery__media">
+                <img src="/gallery/lobby.jpg" alt="Corporate lobby with mural and polished concrete floor" loading="lazy" onerror="this.closest('.gallery__item').classList.add('is-missing')" />
+                <span class="gallery__ghost">Corporate Lobby &amp; Atrium</span>
+              </span>
+              <span class="gallery__cap"><span>Interiors</span><h3>Corporate Lobby &amp; Atrium</h3></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-cursor="link" data-full="/gallery/film-studios.jpg" data-title="Park City Film Studios" data-cat="Industrial &amp; Studio">
+              <span class="gallery__media">
+                <img src="/gallery/film-studios.jpg" alt="Park City Film Studios exterior with steel beam entrance sign" loading="lazy" onerror="this.closest('.gallery__item').classList.add('is-missing')" />
+                <span class="gallery__ghost">Park City Film Studios</span>
+              </span>
+              <span class="gallery__cap"><span>Industrial &amp; Studio</span><h3>Park City Film Studios</h3></span>
+            </button>
           </div>
         </section>
 
@@ -277,6 +312,17 @@
         </section>
       </main>
 
+      <!-- LIGHTBOX -->
+      <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project image viewer">
+        <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
+        <button class="lightbox__nav lightbox__prev" type="button" aria-label="Previous project">&#8249;</button>
+        <figure class="lightbox__stage">
+          <img class="lightbox__img" src="" alt="" />
+          <figcaption class="lightbox__caption"></figcaption>
+        </figure>
+        <button class="lightbox__nav lightbox__next" type="button" aria-label="Next project">&#8250;</button>
+      </div>
+
       <!-- FOOTER -->
       <footer class="footer">
         <div class="marquee marquee--light" aria-hidden="true">
@@ -291,7 +337,7 @@
             <div class="footer__col">
               <span>Sitemap</span>
               <a href="#services" data-cursor="link">Services</a>
-              <a href="#work" data-cursor="link">Work</a>
+              <a href="#gallery" data-cursor="link">Gallery</a>
               <a href="#about" data-cursor="link">About</a>
               <a href="#contact" data-cursor="link">Contact</a>
             </div>
